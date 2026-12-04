@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: 2-1
   m_EditorClassIdentifier: Assembly-CSharp::StageData
   stageId: 2-1
-  timeLimit: 30
+  timeLimit: 90
   maxMistakes: 3
   requiredModules: 04000000

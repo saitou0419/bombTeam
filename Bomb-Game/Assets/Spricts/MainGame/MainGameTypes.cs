@@ -22,7 +22,8 @@ public enum ModuleId
     Button, //1-1
     Screw, //1-2
     Wire, //1-3
-    Timing, //1-4
+    Timing, //2-1
+    Alignment, //2-2
 }
 
 ///<summary>
