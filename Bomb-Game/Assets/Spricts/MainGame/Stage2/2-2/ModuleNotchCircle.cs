@@ -45,9 +45,7 @@ public class ModuleNotchCircle : MonoBehaviour,
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (eventData.button != PointerEventData.InputButton.Left ||
-            activePointerId.HasValue || isLocked ||
-            owner == null || !owner.CanPlay)
+        if (eventData.button != PointerEventData.InputButton.Left || activePointerId.HasValue || isLocked || owner == null || !owner.CanPlay)
         {
             return;
         }
@@ -93,8 +91,7 @@ public class ModuleNotchCircle : MonoBehaviour,
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        if (eventData.button != PointerEventData.InputButton.Left ||
-            activePointerId != eventData.pointerId)
+        if (eventData.button != PointerEventData.InputButton.Left || activePointerId != eventData.pointerId)
         {
             return;
         }
@@ -110,8 +107,7 @@ public class ModuleNotchCircle : MonoBehaviour,
     {
         float difference = Mathf.Abs(Mathf.DeltaAngle(angle, targetAngle));
 
-        if (hasOppositeNotch)
-            difference = Mathf.Min(difference, 180f - difference);
+        if (hasOppositeNotch) difference = Mathf.Min(difference, 180f - difference);
 
         return difference <= tolerance;
     }
@@ -124,8 +120,7 @@ public class ModuleNotchCircle : MonoBehaviour,
     private bool TryGetPointerDirection(
         PointerEventData eventData, out Vector2 direction)
     {
-        Vector2 center = RectTransformUtility.WorldToScreenPoint(
-            eventData.pressEventCamera, rectTransform.position);
+        Vector2 center = RectTransformUtility.WorldToScreenPoint(eventData.pressEventCamera, rectTransform.position);
 
         direction = eventData.position - center;
         return direction.sqrMagnitude >= centerDeadZone * centerDeadZone;

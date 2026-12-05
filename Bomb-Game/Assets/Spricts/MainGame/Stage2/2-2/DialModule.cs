@@ -42,8 +42,7 @@ public class DialModule : MonoBehaviour,IPointerDownHandler, IInitializePotentia
 
     private float SectorWidth => 360f / labels.Length;
 
-    private bool CanPlay => initialized && !IsCleared && isActiveAndEnabled &&
-        mainGame != null && mainGame.State == GameState.Playing;
+    private bool CanPlay => initialized && !IsCleared && isActiveAndEnabled && mainGame != null && mainGame.State == GameState.Playing;
 
     public bool ResetModule(MainGame game)
     {
@@ -51,10 +50,9 @@ public class DialModule : MonoBehaviour,IPointerDownHandler, IInitializePotentia
         IsCleared = false;
         CancelDrag();
 
-        if (game == null || needle == null || instructionText == null ||
-            labels == null || (labels.Length != 4 && labels.Length != 8))
+        if (game == null || needle == null || instructionText == null || labels == null || (labels.Length != 4 && labels.Length != 8))
         {
-            Debug.LogError("針、指示テキスト、4個または8個の区画ラベルを設定してください。", this);
+            Debug.LogError("[DialModule] 針、指示テキスト、4個または8個の区画ラベルを設定してください", this);
             return false;
         }
 
@@ -62,7 +60,7 @@ public class DialModule : MonoBehaviour,IPointerDownHandler, IInitializePotentia
         targetSector = Random.Range(0, labels.Length);
         instructionText.text = $"{labels[targetSector]}に合わせる";
 
-        // 正解以外の区画を選び、その区画の内側に針を置く。
+        // 正解以外の区画を選び、その区画の内側に針を置く
         int offset = Random.Range(1, labels.Length);
         int startSector = (targetSector + offset) % labels.Length;
         float offsetWithinSector = Random.Range(-0.45f, 0.45f) * SectorWidth;
@@ -119,8 +117,7 @@ public class DialModule : MonoBehaviour,IPointerDownHandler, IInitializePotentia
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        if (activePointerId != eventData.pointerId ||
-            eventData.button != PointerEventData.InputButton.Left)
+        if (activePointerId != eventData.pointerId || eventData.button != PointerEventData.InputButton.Left)
         {
             return;
         }
@@ -142,14 +139,13 @@ public class DialModule : MonoBehaviour,IPointerDownHandler, IInitializePotentia
     }
 
     /// <summary>
-    /// 針の回転軸からポインターまでの方向を取得する。
-    /// 軸のすぐ近くでは角度が飛びやすいため、回転判定を一時停止する。
+    /// 針の回転軸からポインターまでの方向を取得する
+    /// 軸のすぐ近くでは角度が飛びやすいため、回転判定を一時停止する
     /// </summary>
     private bool TryGetPointerDirection(
         PointerEventData eventData, out Vector2 direction)
     {
-        Vector2 center = RectTransformUtility.WorldToScreenPoint(
-            eventData.pressEventCamera, needle.position);
+        Vector2 center = RectTransformUtility.WorldToScreenPoint(eventData.pressEventCamera, needle.position);
 
         direction = eventData.position - center;
         return direction.sqrMagnitude >= centerDeadZone * centerDeadZone;
@@ -164,7 +160,7 @@ public class DialModule : MonoBehaviour,IPointerDownHandler, IInitializePotentia
 
     private void SetAngle(float value)
     {
-        // 真上を0度、時計回りを正として扱う。
+        // 真上を0度、時計回りを正として扱う
         angle = Mathf.Repeat(value, 360f);
         needle.localRotation = Quaternion.Euler(0f, 0f, -angle);
     }

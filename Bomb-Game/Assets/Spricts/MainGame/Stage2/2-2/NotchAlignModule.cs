@@ -5,7 +5,7 @@ using UnityEngine.Events;
 /// 2-2の表面を担当する。
 /// 3つの円を初期化し、ドラッグを離したときにくぼみと黄色い線が
 /// 揃っているかを判定する。失敗はMainGameに通知し、
-/// すべての円が固定されたら解除イベントを呼ぶ。
+/// すべての円が固定されたら解除イベントを呼ぶ
 /// </summary>
 public class NotchAlignModule : MonoBehaviour
 {
@@ -46,12 +46,9 @@ public class NotchAlignModule : MonoBehaviour
         IsCleared = false;
         fixedCount = 0;
 
-        if (game == null || circles == null || circles.Length != 3 ||
-            circles[0] == null || circles[1] == null || circles[2] == null ||
-            circles[0] == circles[1] || circles[0] == circles[2] ||
-            circles[1] == circles[2])
+        if (game == null || circles == null || circles.Length != 3 || circles[0] == null || circles[1] == null || circles[2] == null || circles[0] == circles[1] || circles[0] == circles[2] || circles[1] == circles[2])
         {
-            Debug.LogError("MainGameと、表面の異なる3つの円を設定してください。", this);
+            Debug.LogError("[NotchAlignModule] MainGameと、表面の異なる3つの円を設定してください。", this);
             return false;
         }
 
