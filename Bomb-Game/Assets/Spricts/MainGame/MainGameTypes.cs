@@ -25,6 +25,7 @@ public enum ModuleId
     Timing, //2-1
     Alignment, //2-2
     SequenceWire, //2-3
+    StageTwoReview, //2-4
 }
 
 ///<summary>

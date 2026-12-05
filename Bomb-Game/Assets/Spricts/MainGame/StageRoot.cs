@@ -41,6 +41,7 @@ public class StageRoot : MonoBehaviour
         foreach (var m in GetComponentsInChildren<RandomSideTimingModule>(true)) m.OnStageStarted(stage);
         foreach (var m in GetComponentsInChildren<RandomSideAlignmentModule>(true)) m.OnStageStarted(stage);
         foreach (var m in GetComponentsInChildren<TwoSidedWireModule>(true)) m.OnStageStarted(stage);
+        foreach (var m in GetComponentsInChildren<StageTwoReviewModule>(true)) m.OnStageStarted(stage);
     }
 
     /// <summary>この親の中にあるモジュールの種類(確認用)</summary>
@@ -53,6 +54,7 @@ public class StageRoot : MonoBehaviour
         if (GetComponentsInChildren<RandomSideTimingModule>(true).Length > 0) set.Add(ModuleId.Timing);
         if (GetComponentsInChildren<RandomSideAlignmentModule>(true).Length > 0) set.Add(ModuleId.Alignment);
         if (GetComponentsInChildren<TwoSidedWireModule>(true).Length > 0) set.Add(ModuleId.SequenceWire);
+        if (GetComponentsInChildren<StageTwoReviewModule>(true).Length > 0) set.Add(ModuleId.StageTwoReview);
         return set;
     }
 }
