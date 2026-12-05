@@ -24,8 +24,7 @@ public class SequenceWireModule : MonoBehaviour
     [Tooltip("「切る順番」と抽選された4つの記号を表示するTextMeshPro。")]
     [SerializeField] private TMP_Text sequenceText;
 
-    [Header("イベント")]
-    [Tooltip("指示された4本がすべて正しい順番で切られたときに呼ばれる。")]
+    [Header("演出用イベント(任意)")]
     public UnityEvent onCleared;
 
     private readonly ModuleSequenceWire[] cutOrder = new ModuleSequenceWire[RequiredCutCount];
