@@ -3,7 +3,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// <summary>ネジの種類</summary>
+/// <summary>
+/// ネジとドライバーの種類。
+/// </summary>
 public enum ScrewType
 {
     Plus,
@@ -11,42 +13,49 @@ public enum ScrewType
 }
 
 /// <summary>
-/// ネジ一個のみ
-/// 種類の保持・表示、外す順番の数字の表示、左クリック長押し+マウス移動の検出、取り外し状態を担当
-/// 外せるかどうかの判定(ドライバーの種類・順番・ゲーム状態)は ScrewModule に問い合わせる
+/// ネジ1個の種類、表示、回転操作、取り外し状態を担当
+/// 左ボタンを押したまま中心の周りをなぞるとネジが回る
+/// ドライバーの種類や取り外し順の判定はScrewModuleに問い合わせる
 /// </summary>
-public class ModuleScrew : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler
+public class ModuleScrew : MonoBehaviour,
+    IPointerDownHandler, IInitializePotentialDragHandler,
+    IDragHandler, IPointerUpHandler
 {
-    [Header("初期状態(ランダム配置がオフのときに使う)")]
+    [Header("初期状態")]
+    [Tooltip("ScrewModuleのランダム配置がオフのときに使うネジの種類")]
     [SerializeField] private ScrewType initialType = ScrewType.Plus;
 
-    [Header("見た目を変える対象(UIのImageなど)")]
+    [Header("表示")]
+    [Tooltip("ネジの色を変え、取り外したときに非表示にするImageなどを設定する")]
     [SerializeField] private Graphic targetGraphic;
 
-    [Header("外す順番の数字(任意。子のTextMeshProを自動で探す)")]
+    [Tooltip("外す順番を表示する任意のラベル。未設定なら子のTextMeshProを探す")]
     [SerializeField] private TMP_Text orderLabel;
 
+    [Header("回転操作")]
+    [Tooltip("ネジの中心からこの距離以内では回転を止める。単位は画面ピクセル")]
+    [SerializeField, Min(1f)] private float centerDeadZone = 12f;
+
     private ScrewModule owner;
-    private bool isPressing;
-    private Vector2 dragOrigin;
-    private float dragProgress;
+    private int? activePointerId;
+    private Vector2 previousDirection;
+    private bool hasPreviousDirection;
+    private float turnProgress;
 
     public ScrewType Type { get; private set; }
     public bool IsRemoved { get; private set; }
     public ScrewType InitialType => initialType;
 
-    /// <summary>外す順番(同じ種類の中で1から) 0は順番なし</summary>
+    /// <summary>
+    /// 表示用の順番。0は順番表示なし
+    /// </summary>
     public int Order { get; private set; }
 
-    /// <summary>外す操作の進み具合(0〜1) 演出を付けるとき用</summary>
-    public float DragProgress01
-    {
-        get
-        {
-            if (owner == null) return 0f;
-            return Mathf.Clamp01(dragProgress / owner.DragDistance);
-        }
-    }
+    /// <summary>
+    /// ネジを外す操作の進み具合を0〜1で返す
+    /// </summary>
+    public float DragProgress01 =>
+        owner == null ? 0f : Mathf.Clamp01(turnProgress / owner.RequiredTurnDegrees);
 
     private void Reset()
     {
@@ -59,21 +68,28 @@ public class ModuleScrew : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         CancelPress();
     }
 
-    /// <summary>ScrewModule から呼ばれる初期化</summary>
+    /// <summary>
+    /// 管理するScrewModuleを登録する
+    /// </summary
     public void Initialize(ScrewModule screwModule)
     {
         owner = screwModule;
-        if (orderLabel == null) orderLabel = GetComponentInChildren<TMP_Text>(true);
+
+        if (orderLabel == null)
+            orderLabel = GetComponentInChildren<TMP_Text>(true);
     }
 
-    /// <summary>取り付け直して初期状態に戻す 種類は initialType になり、順番はなくなる</summary>
+    /// <summary>
+    /// ネジを取り付け直し、種類と操作状態を初期化する
+    /// </summary>
     public void ResetScrew()
     {
         IsRemoved = false;
-        isPressing = false;
-        dragProgress = 0f;
-        ApplyRotation(0f);
-        if (targetGraphic != null) targetGraphic.enabled = true;
+        CancelPress();
+
+        if (targetGraphic != null)
+            targetGraphic.enabled = true;
+
         ClearOrder();
         SetType(initialType);
     }
@@ -84,10 +100,13 @@ public class ModuleScrew : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         ApplyVisual();
     }
 
-    /// <summary>外す順番を設定し、数字を表示する</summary>
+    /// <summary>
+    /// 順番ラベルがあれば、指定された数字を表示する
+    /// </summary>
     public void SetOrder(int order)
     {
         Order = order;
+
         if (orderLabel != null)
         {
             orderLabel.text = order.ToString();
@@ -95,106 +114,145 @@ public class ModuleScrew : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         }
     }
 
-    /// <summary>順番をなくし、数字を消す</summary>
     public void ClearOrder()
     {
         Order = 0;
-        if (orderLabel != null) orderLabel.gameObject.SetActive(false);
+
+        if (orderLabel != null)
+            orderLabel.gameObject.SetActive(false);
     }
 
-    /// <summary>
-    /// 見た目の反映。今は色だけ
-    /// </summary>
     private void ApplyVisual()
     {
-        if (targetGraphic == null || owner == null) return;
-        targetGraphic.color = owner.GetColor(Type);
+        if (targetGraphic != null && owner != null)
+            targetGraphic.color = owner.GetColor(Type);
     }
-
-    // 操作(左クリックを押す → 押したまま外す方向へ動かす)
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        // 左クリックのみ
-        if (eventData.button != PointerEventData.InputButton.Left) return;
-        if (IsRemoved) return;
+        if (eventData.button != PointerEventData.InputButton.Left ||
+            IsRemoved || activePointerId.HasValue || owner == null)
+        {
+            return;
+        }
 
-        isPressing = true;
-        dragOrigin = eventData.position;
+        // ドライバー違い・順番違いは、押した瞬間に1回だけ判定す
+        owner.OnScrewPressed(this);
+        if (!owner.CanRemove(this)) return;
+
+        activePointerId = eventData.pointerId;
+        hasPreviousDirection = TryGetPointerDirection(eventData, out previousDirection);
         SetProgress(0f);
+    }
 
-        // 押した瞬間に1回だけ、ドライバー違い・順番違いをScrewModuleに判定してもらう
-        if (owner != null) owner.OnScrewPressed(this);
+    public void OnInitializePotentialDrag(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left)
+            eventData.useDragThreshold = false;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (!isPressing || IsRemoved || owner == null) return;
-        if (eventData.button != PointerEventData.InputButton.Left) return;
-
-        // ドライバーが違う・順番が違う・Playing以外のときは進めず、その位置から数え直す
-        if (!owner.CanRemove(this))
+        if (eventData.button != PointerEventData.InputButton.Left ||
+            activePointerId != eventData.pointerId)
         {
-            dragOrigin = eventData.position;
-            SetProgress(0f);
             return;
         }
 
-        // 外す方向にどれだけ動かしたか
-        float moved = Vector2.Dot(eventData.position - dragOrigin, owner.RemoveDirection);
-
-        // 逆方向に動かしたときは、その位置を新しい基準にする
-        if (moved < 0f)
+        if (owner == null || !owner.CanRemove(this))
         {
-            dragOrigin = eventData.position;
-            moved = 0f;
+            CancelPress();
+            return;
         }
 
-        SetProgress(moved);
-
-        if (moved >= owner.DragDistance)
+        if (!TryGetPointerDirection(eventData, out Vector2 currentDirection))
         {
-            Remove();
+            hasPreviousDirection = false;
+            return;
         }
+
+        if (hasPreviousDirection)
+        {
+            float rotation = Vector2.SignedAngle(previousDirection, currentDirection);
+
+            // 外す方向に回すと進み、逆方向に回すと進みが戻る
+            SetProgress(turnProgress + rotation * owner.TurnSign);
+
+            if (turnProgress >= owner.RequiredTurnDegrees)
+            {
+                Remove();
+                return;
+            }
+        }
+
+        previousDirection = currentDirection;
+        hasPreviousDirection = true;
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        // 離したら進行はゼロに戻る(ネジの外で離した場合も同じ)
-        CancelPress();
+        if (eventData.button == PointerEventData.InputButton.Left &&
+            activePointerId == eventData.pointerId)
+        {
+            CancelPress();
+        }
+    }
+
+    /// <summary>
+    /// ネジの回転軸からポインターへの方向を画面座標で求める
+    /// 軸の近くでは角度が飛びやすいため、回転の計算を止める
+    /// </summary>
+    private bool TryGetPointerDirection(
+        PointerEventData eventData, out Vector2 direction)
+    {
+        Vector2 center = RectTransformUtility.WorldToScreenPoint(
+            eventData.pressEventCamera, transform.position);
+
+        direction = eventData.position - center;
+        return direction.sqrMagnitude >= centerDeadZone * centerDeadZone;
     }
 
     private void CancelPress()
     {
-        isPressing = false;
+        activePointerId = null;
+        hasPreviousDirection = false;
         SetProgress(0f);
     }
 
-    /// <summary>進行量を更新し、見た目の回転に反映する</summary>
-    private void SetProgress(float pixels)
+    /// <summary>
+    /// 外す方向への進みを角度で保持し、ネジの見た目に反映する
+    /// </summary>
+    private void SetProgress(float degrees)
     {
-        dragProgress = pixels;
+        turnProgress = owner == null
+            ? 0f
+            : Mathf.Clamp(degrees, 0f, owner.RequiredTurnDegrees);
 
-        float degrees = (owner != null) ? DragProgress01 * owner.VisualRotationDegrees : 0f;
-        ApplyRotation(degrees);
+        float visualAngle = owner == null ? 0f : turnProgress * owner.TurnSign;
+        ApplyRotation(visualAngle);
     }
 
-    /// <summary>ネジを回して見せる 数字は読めるように、逆向きに回して傾かないようにする</summary>
+    /// <summary>
+    /// ネジを回し、順番ラベルがあれば読みやすい向きを保つ
+    /// </summary>
     private void ApplyRotation(float degrees)
     {
-        Quaternion rot = Quaternion.Euler(0f, 0f, degrees);
-        transform.localRotation = rot;
-        if (orderLabel != null) orderLabel.rectTransform.localRotation = Quaternion.Inverse(rot);
+        Quaternion rotation = Quaternion.Euler(0f, 0f, degrees);
+        transform.localRotation = rotation;
+
+        if (orderLabel != null)
+            orderLabel.rectTransform.localRotation = Quaternion.Inverse(rotation);
     }
 
     private void Remove()
     {
         IsRemoved = true;
-        isPressing = false;
-        dragProgress = 0f;
-        ApplyRotation(0f);
-        ClearOrder(); // 外したら数字は消える
-        if (targetGraphic != null) targetGraphic.enabled = false; // 非表示にして操作も受けなくする
+        CancelPress();
+        ClearOrder();
+
+        if (targetGraphic != null)
+            targetGraphic.enabled = false;
+
         owner.OnScrewRemoved(this);
     }
 }

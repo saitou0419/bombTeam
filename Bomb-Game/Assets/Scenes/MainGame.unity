@@ -584,7 +584,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: "\u8868\u3068\u88CF\u306E\u4E21\u65B9\u3092\u89E3\u9664\u3057\u3088\u3046\u3002\u300C\u8868\uFF0F\u88CF\u3092\u5207\u308A\u66FF\u3048\u308B\u300D\u30DC\u30BF\u30F3\u3067\u5207\u308A\u66FF\u3048\u304C\u51FA\u6765\u308B\n\n\u8868\u306E\u30AE\u30DF\u30C3\u30AF\n\u5186\u3092\u9577\u62BC\u3057\u3057\u3066\u3001\u56DB\u89D2\u306E\u6A21\u69D8\u3092\u9EC4\u8272\u3044\u7DDA\u306B\u5408\u308F\u305B\u3088\u3046\n\n\u88CF\u306E\u30AE\u30DF\u30C3\u30AF\u59D4\n\u5186\u3092\u9577\u62BC\u3057\u3057\u3066\u7DDA\u3092\u6307\u5B9A\u306E\u8A18\u53F7
+    \u307E\u305F\u306F\u6570\u5B57\u306B\u5408\u308F\u305B\u3088\u3046\n\n\u6307\u5B9A\uFF1A\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8d02e480b3dd843479ba14aaa623bfc8, type: 2}
   m_sharedMaterial: {fileID: 2122088465341887075, guid: 8d02e480b3dd843479ba14aaa623bfc8, type: 2}
@@ -611,8 +612,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12.7
-  m_fontSizeBase: 12.7
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1868,7 +1869,7 @@ MonoBehaviour:
   - "\u25B3"
   - "\u2606"
   degreesPerPixel: 0.6
-  onBackCleared:
+  onCleared:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &284450276
@@ -7857,8 +7858,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 115, y: -50}
-  m_SizeDelta: {x: 75, y: 25}
+  m_AnchoredPosition: {x: 123, y: -54}
+  m_SizeDelta: {x: 40, y: 15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1357630957
 MonoBehaviour:
@@ -7907,15 +7908,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 5
+  m_fontSizeBase: 5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -7994,8 +7995,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 115, y: -50}
-  m_SizeDelta: {x: 75, y: 25}
+  m_AnchoredPosition: {x: 123, y: -54}
+  m_SizeDelta: {x: 40, y: 15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1364929524
 MonoBehaviour:
@@ -8044,8 +8045,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 5
+  m_fontSizeBase: 5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -8473,7 +8474,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30BF\u30A4\u30DF\u30F3\u30B0\u89E3\u9664\n\u8868\u3068\u88CF\u306E\u4E21\u65B9\u3092\u89E3\u9664\u3057\u3088\u3046\u3002\u300C\u8868\uFF0F\u88CF\u3092\u5207\u308A\u66FF\u3048\u308B\u300D\u30DC\u30BF\u30F3\u3067\u5207\u308A\u66FF\u3048\u304C\u51FA\u6765\u308B\u3002\n\n\u8868\uFF1A\u5186\u30AE\u30DF\u30C3\u30AF\n\u9752\u3044\u30A8\u30EA\u30A2\u304C\u5186\u306E\u771F\u4E0A\u306B\u6765\u305F\u3068\u304D\u3001\u4E2D\u592E\u306E\u7DD1\u306E\u30DC\u30BF\u30F3\u3092\u62BC\u305D\u3046\u3002\n\u96FB\u7403\u304C2\u3064\u70B9\u706F\u3059\u308C\u3070\u89E3\u9664\u3002\n\n\u88CF\uFF1AH\u578B\u30FBI\u578B\u306E\u30AE\u30DF\u30C3\u30AF\n\u30AA\u30EC\u30F3\u30B8\u8272\u306E\u30A8\u30EA\u30A2\u304C\u30012\u672C\u306E\u30EC\u30FC\u30EB\u3092\u7D50\u3076\u68D2\u306E\u4F4D\u7F6E\u306B\u91CD\u306A\u3063\u305F\u3068\u304D\u306B\u30AF\u30EA\u30C3\u30AF\u3057\u3088\u3046\u3002\n\u4E21\u65B9\u306E\u30A8\u30EA\u30A2\u3092\u6B62\u3081\u308C\u3070\u89E3\u9664\u3002"
+  m_text: "\u8868\u3068\u88CF\u306E\u4E21\u65B9\u3092\u89E3\u9664\u3057\u3088\u3046\u3002\u300C\u8868\uFF0F\u88CF\u3092\u5207\u308A\u66FF\u3048\u308B\u300D\u30DC\u30BF\u30F3\u3067\u5207\u308A\u66FF\u3048\u304C\u51FA\u6765\u308B\n\n\u8868\u306E\u30AE\u30DF\u30C3\u30AF\n1.\u9752\u3044\u67A0\u3067\u7DD1\u306E\u30DC\u30BF\u30F3\u3092\u62BC\u305D\u3046\n2.\u4E8C\u304B\u6240\u62BC\u305D\u3046\n\n\u88CF\u306E\u30AE\u30DF\u30C3\u30AF\n\u52D5\u304F\u30DC\u30BF\u30F3\u3092\u6C34\u8272\u306E\u30EC\u30FC\u30EB\u306E\u6240\u3067\u6B62\u3081\u3088\u3046"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8d02e480b3dd843479ba14aaa623bfc8, type: 2}
   m_sharedMaterial: {fileID: 2122088465341887075, guid: 8d02e480b3dd843479ba14aaa623bfc8, type: 2}
@@ -8500,8 +8501,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12.7
-  m_fontSizeBase: 12.7
+  m_fontSize: 17
+  m_fontSizeBase: 17
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -11373,7 +11374,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdb633070598ea340a49f93006b6eaf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NotchAlignModule
-  mainGame: {fileID: 476581935}
   circles:
   - {fileID: 2047616528}
   - {fileID: 46587561}
@@ -11382,7 +11382,7 @@ MonoBehaviour:
   maxSpeed: 140
   angleTolerance: 10
   missPause: 0.35
-  onFrontCleared:
+  onCleared:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &1814982452
@@ -12161,6 +12161,9 @@ MonoBehaviour:
   front: {fileID: 1802829411}
   symbolBack: {fileID: 284450275}
   numberBack: {fileID: 2033793447}
+  onCleared:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1907558238
 GameObject:
   m_ObjectHideFlags: 0
@@ -12593,7 +12596,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -110, y: -20}
+  m_AnchoredPosition: {x: -110, y: -40}
   m_SizeDelta: {x: 400, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1954325797
@@ -13360,7 +13363,7 @@ MonoBehaviour:
   - 7
   - 8
   degreesPerPixel: 0.6
-  onBackCleared:
+  onCleared:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &2033793448
