@@ -24,6 +24,7 @@ public enum ModuleId
     Wire, //1-3
     Timing, //2-1
     Alignment, //2-2
+    SequenceWire, //2-3
 }
 
 ///<summary>
