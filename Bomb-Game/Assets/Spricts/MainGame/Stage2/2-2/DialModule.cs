@@ -8,8 +8,7 @@ using UnityEngine.EventSystems;
 /// 正解の区画を抽選して指示を表示し、横ドラッグで針を回す。
 /// 左ボタンを離したときに判定し、成功時は解除イベント、失敗時はミスを通知する。
 /// </summary>
-public class DialModule : MonoBehaviour,
-    IPointerDownHandler, IDragHandler, IPointerUpHandler
+public class DialModule : MonoBehaviour,IPointerDownHandler, IInitializePotentialDragHandler, IDragHandler, IPointerUpHandler
 {
     [Header("表示の参照")]
     [Tooltip("円盤の中心を軸に回す針。Z回転0度で真上を向くように置く")]
@@ -22,8 +21,10 @@ public class DialModule : MonoBehaviour,
     [Tooltip("真上の境界から時計回りに並べる区画名。記号型は4個、数字型は8個")]
     [SerializeField] private string[] labels;
 
-    [Tooltip("横に1ピクセル動かしたときに針が回る角度")]
-    [SerializeField, Min(0.01f)] private float degreesPerPixel = 0.6f;
+    [Header("回転操作")]
+    [Tooltip("針の軸からこの距離以内では回転を止める。単位は画面ピクセル。")]
+    [SerializeField, Min(1f)] private float centerDeadZone = 12f;
+
 
     [Header("演出用イベント(任意)")]
     public UnityEvent onCleared;
@@ -32,7 +33,9 @@ public class DialModule : MonoBehaviour,
     private int targetSector;
     private float angle;
     private int? activePointerId;
-    private bool movedHorizontally;
+    private Vector2 previousDirection;
+    private bool hasPreviousDirection;
+    private bool hasRotated;
     private bool initialized;
 
     public bool IsCleared { get; private set; }
@@ -73,31 +76,56 @@ public class DialModule : MonoBehaviour,
     {
         if (!CanPlay || activePointerId.HasValue ||
             eventData.button != PointerEventData.InputButton.Left)
+        {
             return;
+        }
 
         activePointerId = eventData.pointerId;
-        movedHorizontally = false;
-        eventData.useDragThreshold = false;
+        hasPreviousDirection = TryGetPointerDirection(eventData, out previousDirection);
+        hasRotated = false;
+    }
+
+    public void OnInitializePotentialDrag(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left)
+            eventData.useDragThreshold = false;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
         if (!CanPlay || activePointerId != eventData.pointerId) return;
 
-        float horizontalDelta = eventData.delta.x;
-        if (Mathf.Approximately(horizontalDelta, 0f)) return;
+        if (!TryGetPointerDirection(eventData, out Vector2 currentDirection))
+        {
+            hasPreviousDirection = false;
+            return;
+        }
 
-        movedHorizontally = true;
-        SetAngle(angle + horizontalDelta * degreesPerPixel);
+        if (hasPreviousDirection)
+        {
+            float rotation = Vector2.SignedAngle(previousDirection, currentDirection);
+
+            if (!Mathf.Approximately(rotation, 0f))
+            {
+                // SignedAngleは反時計回りが正。ダイヤルのangleは時計回りが正。
+                SetAngle(angle - rotation);
+                hasRotated = true;
+            }
+        }
+
+        previousDirection = currentDirection;
+        hasPreviousDirection = true;
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
         if (activePointerId != eventData.pointerId ||
             eventData.button != PointerEventData.InputButton.Left)
+        {
             return;
+        }
 
-        bool shouldJudge = CanPlay && movedHorizontally;
+        bool shouldJudge = CanPlay && hasRotated;
         CancelDrag();
 
         if (!shouldJudge) return;
@@ -113,15 +141,25 @@ public class DialModule : MonoBehaviour,
         onCleared?.Invoke();
     }
 
-    private void OnDisable()
+    /// <summary>
+    /// 針の回転軸からポインターまでの方向を取得する。
+    /// 軸のすぐ近くでは角度が飛びやすいため、回転判定を一時停止する。
+    /// </summary>
+    private bool TryGetPointerDirection(
+        PointerEventData eventData, out Vector2 direction)
     {
-        CancelDrag();
+        Vector2 center = RectTransformUtility.WorldToScreenPoint(
+            eventData.pressEventCamera, needle.position);
+
+        direction = eventData.position - center;
+        return direction.sqrMagnitude >= centerDeadZone * centerDeadZone;
     }
 
     private void CancelDrag()
     {
         activePointerId = null;
-        movedHorizontally = false;
+        hasPreviousDirection = false;
+        hasRotated = false;
     }
 
     private void SetAngle(float value)
