@@ -11,7 +11,7 @@ public class ResultStageName : MonoBehaviour
     [SerializeField] private TMP_Text timeText;
 
     [Header("CSV管理")]
-    [SerializeField] private CSVManage csvManage01;
+    [SerializeField] private CSVManage csvManage001;
 
     [Header("ランク画像を表示するImage")]
     [SerializeField] private Image rank;
@@ -33,6 +33,7 @@ public class ResultStageName : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("ResultStageNameのStartが実行されました！");
         // 結果が保存されているか確認
         if (!ResultHolder.HasResult)
         {
@@ -41,9 +42,9 @@ public class ResultStageName : MonoBehaviour
         }
 
         // CSVManageが設定されているか確認
-        if (csvManage01 == null)
+        if (csvManage001 == null)
         {
-            Debug.LogError("CSVManage01が設定されていません。");
+            Debug.LogError("CSVManage001が設定されていません。");
             return;
         }
 
@@ -53,12 +54,24 @@ public class ResultStageName : MonoBehaviour
         string stageId = result.stageId;
         float remainingTime = result.remainingTime;
         int mistakeCount = result.mistakeCount;
+        // ステージ番号からPracticeかExamかを判定
+        string type;
+
+        if (stageId == "1-4" || stageId == "2-4")
+        {
+            type = "Exam";
+        }
+        else
+        {
+            type = "Practice";
+        }
 
         // ステージ名を表示
         stageNameText.text = stageId;
 
         // 残り時間を表示
-        timeText.text = Mathf.CeilToInt(remainingTime).ToString();
+        // 残り時間を表示（秒を付ける）
+        timeText.text = Mathf.CeilToInt(remainingTime) + "";
 
         Debug.Log("ステージ：" + stageId);
         Debug.Log("残り時間：" + remainingTime);
@@ -77,11 +90,7 @@ public class ResultStageName : MonoBehaviour
         }
 
         // クリアした場合はCSVからデータを取得
-        RankData data = csvManage01.GetResultData(
-            stageId,
-            remainingTime,
-            mistakeCount
-        );
+        RankData data = csvManage001.GetResultData(stageId, type, remainingTime, mistakeCount);
 
         if (data == null)
         {
