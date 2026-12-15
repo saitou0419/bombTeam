@@ -18,10 +18,7 @@ public class CSVTest : MonoBehaviour
 
         foreach (RankData data in csvManage.rankList)
         {
-            Debug.Log(
-                "ステージ名=[" + data.stageName +
-                "] 種類=[" + data.type + "]"
-            );
+            Debug.Log("ステージID=[" + data.stageIds + "] 種類=[" + data.type + "]");
         }
 
         Debug.Log("1-1の練習データを検索します");
