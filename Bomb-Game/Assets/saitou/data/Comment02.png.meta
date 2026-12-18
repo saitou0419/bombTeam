@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 52f3ab0766829a441bc36a051b2da68a
+guid: b64a481986927334f9c96f357867e415
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -856104973042972153
-    second: Comment02_0
+      213: -2403770344972266392
+    second: Comment02 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Comment02_0
+      name: Comment02 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 449
-        height: 269
+        width: 593
+        height: 679
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 70a045710118e14f0800000000000000
-      internalID: -856104973042972153
+      spriteID: 8645f426b9714aed0800000000000000
+      internalID: -2403770344972266392
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Comment02_0: -856104973042972153
+      Comment02 1_0: -2403770344972266392
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
