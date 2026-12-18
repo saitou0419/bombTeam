@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 256b2466d4f7eca4891b23ac4479a25e
+guid: 36b1c7c7127634946a7483e0786d412c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3638284876143355279
-    second: "\u4EEE\u8AAC\u660E_0"
+      213: 1968381097245904912
+    second: YES_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\u4EEE\u8AAC\u660E_0"
+      name: YES_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 86
-        width: 876
-        height: 272
+        x: 362
+        y: 883
+        width: 1462
+        height: 282
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 17a9ccd7e27328dc0800000000000000
-      internalID: -3638284876143355279
+      spriteID: 0109fe3dd28115b10800000000000000
+      internalID: 1968381097245904912
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\u4EEE\u8AAC\u660E_0": -3638284876143355279
+      YES_0: 1968381097245904912
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
