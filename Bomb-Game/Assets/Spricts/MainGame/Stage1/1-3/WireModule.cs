@@ -15,6 +15,7 @@ public class WireModule : MonoBehaviour
     {
         public string displayName = "";
         public Color color = Color.white;
+        public Sprite wireSprite;
     }
 
     ///<summary>配線グループ(一旦4本*2グループ)</summary>
@@ -45,6 +46,8 @@ public class WireModule : MonoBehaviour
         new WireColorDefinition { displayName = "緑色", color = new Color(0.20f, 0.75f, 0.30f) },
         new WireColorDefinition { displayName = "桃色", color = new Color(1.00f, 0.50f, 0.75f) },
         new WireColorDefinition { displayName = "橙色", color = new Color(1.00f, 0.55f, 0.10f) },
+        new WireColorDefinition { displayName = "水色", color = new Color(0.30f, 0.85f, 1.00f) },
+        new WireColorDefinition { displayName = "紫色", color = new Color(0.60f, 0.30f, 0.85f) },
     };
 
     [Header("指示文")]
@@ -143,7 +146,7 @@ public class WireModule : MonoBehaviour
                 ? Random.Range(0, colors.Length)
                 : Mathf.Clamp(w.InitialColorIndex, 0, colors.Length - 1);
 
-            w.ResetWire(idx, colors[idx].color);
+            w.ResetWire(idx, colors[idx].color, colors[idx].wireSprite);
             validWires.Add(w);
         }
 

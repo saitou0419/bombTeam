@@ -69,6 +69,10 @@ public class ScrewModule : MonoBehaviour
     [Tooltip("すべてのネジが外れたときに呼ばれる。演出などに使用できる")]
     public UnityEvent onCleared;
 
+    [Header("ドライバーの画像")]
+    [SerializeField] private Sprite plusDriverSprite;
+    [SerializeField] private Sprite minusDriverSprite;
+
     private ScrewType currentMode;
     private ScrewType nextRequiredType;
     private bool isCleared;
@@ -216,12 +220,26 @@ public class ScrewModule : MonoBehaviour
         SetMode(currentMode == ScrewType.Plus ? ScrewType.Minus : ScrewType.Plus);
     }
 
+    /// <summary>
+    /// 使用中のドライバーを切り替え、対応する画像を表示する
+    /// </summary>
     private void SetMode(ScrewType mode)
     {
         currentMode = mode;
 
-        if (modeIndicator != null)
+        Sprite driverSprite = mode == ScrewType.Plus
+            ? plusDriverSprite
+            : minusDriverSprite;
+
+        if (modeIndicator is Image driverImage && plusDriverSprite != null && minusDriverSprite != null)
+        {
+            driverImage.sprite = driverSprite;
+            driverImage.color = Color.white;
+        }
+        else if (modeIndicator != null)
+        {
             modeIndicator.color = GetColor(mode);
+        }
     }
 
     public Color GetColor(ScrewType type)
