@@ -1,40 +1,40 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-
 [System.Serializable]
 public class RankData
 {
-   
     public int id;
     public string type;
-    public string stageName;
-    public string clearTime;
+    public string stageIds;
+    public string clearTimeCondition;
     public string mistakes;
     public string evaluation;
     public string face;
     public string comment;
 }
+
 public class CSVManage : MonoBehaviour
 {
     public List<RankData> rankList = new List<RankData>();
+
     private void Awake()
     {
+    
         LoadCSV();
     }
 
+    // CSVを読み込む
     private void LoadCSV()
     {
-        // CSVファイルを読み込む
-        TextAsset csvFile = Resources.Load<TextAsset>("CSVbom01");
+        TextAsset csvFile = Resources.Load<TextAsset>("CSVbom001");
 
-        // ファイルが見つからない場合
         if (csvFile == null)
         {
             Debug.LogError("CSVファイルが見つかりません！");
             return;
         }
 
-        // CSVを1行ずつに分ける
         string[] lines = csvFile.text.Split('\n');
 
         // 1行目は見出しなので、2行目から読み込む
@@ -42,79 +42,126 @@ public class CSVManage : MonoBehaviour
         {
             string line = lines[i].Trim();
 
-            // 空行なら読み飛ばす
-            if (string.IsNullOrEmpty(line)) continue;
+            if (string.IsNullOrEmpty(line))
+                continue;
 
-            // カンマで項目を分ける
             string[] values = line.Split(',');
 
             if (values.Length != 8)
             {
-                Debug.LogWarning("CSVのデータが正しくありません：" + line);
+                Debug.LogWarning("CSVの列数が違います：" + line);
                 continue;
             }
 
-            // 1行分のデータを作る
-            RankData data = new RankData();
             if (!int.TryParse(values[0].Trim().Trim('\uFEFF'), out int id))
             {
-                Debug.LogWarning("IDが数字ではありません：" + values[0]);
+                Debug.LogWarning("IDが正しくありません：" + values[0]);
                 continue;
             }
+
+            RankData data = new RankData();
+
             data.id = id;
             data.type = values[1].Trim();
-            data.stageName = values[2].Trim();
-            data.clearTime = values[3].Trim();
+            data.stageIds = values[2].Trim();
+            data.clearTimeCondition = values[3].Trim();
             data.mistakes = values[4].Trim();
             data.evaluation = values[5].Trim();
             data.face = values[6].Trim();
             data.comment = values[7].Trim();
 
-            // リストに追加する
             rankList.Add(data);
 
-            // Consoleに表示する
-            Debug.Log(data.stageName + "：" + data.evaluation + "：" + data.face + "：" + data.comment);
+            Debug.Log(
+                data.stageIds + "：" +
+                data.clearTimeCondition + "：" +
+                data.mistakes + "：" +
+                data.evaluation
+            );
         }
+
+        Debug.Log("CSV読み込み完了：" + rankList.Count + "件");
     }
-    public List<RankData> GetStageData(string stageName, string type)
+
+    // ステージとタイプからデータを取得
+    public List<RankData> GetStageData(string stageId, string type)
     {
-       List<RankData> result = new List<RankData>();
-       
+        List<RankData> result = new List<RankData>();
 
         foreach (RankData data in rankList)
         {
-            if (data.stageName == stageName && data.type == type)
+            string[] stageList = data.stageIds.Split('|');
+
+            if (data.type != type)
+                continue;
+
+            foreach (string stage in stageList)
             {
-                result.Add(data);
+                if (stage.Trim() == stageId.Trim())
+                {
+                    result.Add(data);
+                    break;
+                }
             }
         }
 
         return result;
     }
-    // 結果に合うCSVデータを取得する
-    public RankData GetResultData(string stageName, float remainingTime, int mistakeCount)
+
+    // 評価に合うCSVデータを取得
+    public RankData GetResultData(
+        string stageId,
+        string type,
+      float remainingTime,
+        int mistakeCount)
     {
-        Debug.Log("検索開始");
-        Debug.Log("ステージ：" + stageName);
-        Debug.Log("残り時間：" + remainingTime);
+       
+
+        Debug.Log("評価判定開始");
+        Debug.Log("ステージ：" + stageId);
+        Debug.Log("タイプ：" + type);
+       
         Debug.Log("ミス回数：" + mistakeCount);
 
         foreach (RankData data in rankList)
         {
-            if (data.stageName.Trim() != stageName.Trim())
+            // タイプが違う場合は飛ばす
+            if (data.type != type)
                 continue;
 
-            bool timeMatch = CheckTime(data.clearTime.Trim(), remainingTime);
-            bool mistakeMatch = CheckMistakes(data.mistakes.Trim(), mistakeCount);
+            // 対象ステージか確認
+            string[] stageList = data.stageIds.Split('|');
+            bool stageMatch = false;
 
-            Debug.Log("CSVミス条件：" + data.mistakes);
-            Debug.Log("時間判定：" + timeMatch);
-            Debug.Log("ミス判定：" + mistakeMatch);
+            foreach (string stage in stageList)
+            {
+                if (stage.Trim() == stageId.Trim())
+                {
+                    stageMatch = true;
+                    break;
+                }
+            }
+
+            if (!stageMatch)
+                continue;
+
+            // 時間とミス回数を確認
+            bool timeMatch = CheckTime( data.clearTimeCondition, remainingTime );
+
+            bool mistakeMatch = CheckMistakes(
+                data.mistakes,
+                mistakeCount
+            );
+
+            Debug.Log(
+                "ID：" + data.id +
+                " 時間判定：" + timeMatch +
+                " ミス判定：" + mistakeMatch
+            );
 
             if (timeMatch && mistakeMatch)
             {
-                Debug.Log("取得成功：" + data.evaluation);
+                Debug.Log("取得した評価：" + data.evaluation);
                 return data;
             }
         }
@@ -123,32 +170,45 @@ public class CSVManage : MonoBehaviour
         return null;
     }
 
-
-    // 時間の条件を調べる
+    // クリア時間の条件を判定
+    // 残り時間の条件を判定
     private bool CheckTime(string condition, float remainingTime)
     {
-        if (condition == "関係なし")
+        if (condition == "Any")
         {
             return true;
         }
 
-        if (condition == "30秒以内")
+        if (condition == "TimeUp")
         {
-            return remainingTime > 0 && remainingTime <= 30f;
+            return remainingTime <= 0;
         }
 
-        if (condition == "30秒以上")
+        if (condition == "0-30")
         {
-            return remainingTime >= 30f;
+            return remainingTime > 0 &&
+                   remainingTime <= 30;
+        }
+
+        if (condition == "31-60")
+        {
+            return remainingTime > 30 &&
+                   remainingTime <= 60;
+        }
+
+        if (condition == "61-90")
+        {
+            return remainingTime > 60 &&
+                   remainingTime <= 90;
         }
 
         return false;
     }
 
-    // ミス回数の条件を調べる
+    // ミス回数の条件を判定
     private bool CheckMistakes(string condition, int mistakeCount)
     {
-        if (condition == "関係なし")
+        if (condition == "Any")
         {
             return true;
         }
@@ -156,11 +216,6 @@ public class CSVManage : MonoBehaviour
         if (condition == "0")
         {
             return mistakeCount == 0;
-        }
-     
-        if (condition == "1~4")
-        {
-            return mistakeCount >= 1 && mistakeCount <= 4;
         }
 
         if (condition == "5")
@@ -172,8 +227,23 @@ public class CSVManage : MonoBehaviour
         {
             return mistakeCount == 6;
         }
+        if (condition == "5+")
+        {
+            return mistakeCount >= 5;
+        }
+        // 1~4、1~2などの範囲を判定
+        string[] range = condition.Split('~');
+
+        if (range.Length == 2)
+        {
+            if (int.TryParse(range[0], out int min) &&
+                int.TryParse(range[1], out int max))
+            {
+                return mistakeCount >= min &&
+                       mistakeCount <= max;
+            }
+        }
 
         return false;
     }
-
 }
