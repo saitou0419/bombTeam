@@ -1,22 +1,22 @@
 fileFormatVersion: 2
-guid: e45743e70ea8bf04e90d55d6b52f0862
+guid: 184f053f1dfd0604da80a1265bd60d44
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8825678937862803106
-    second: Rank6_0
+      213: -2624712935274488304
+    second: Rank3 1_0
   - first:
-      213: 4122612538486483120
-    second: Rank6_1
+      213: -3997483623746809515
+    second: Rank3 1_1
   - first:
-      213: 334667609946057279
-    second: Rank6_2
+      213: 4165629022907850759
+    second: Rank3 1_2
   - first:
-      213: 1243251151285310357
-    second: Rank6_3
+      213: 5144731731043181893
+    second: Rank3 1_3
   - first:
-      213: -4750017527250392064
-    second: Rank6_4
+      213: -7056239376590637376
+    second: Rank3 1_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -108,39 +108,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Rank6_0
+      name: Rank3 1_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 5
-        width: 95
-        height: 93
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2ae85f8cb3c1b7a70800000000000000
-      internalID: 8825678937862803106
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Rank6_1
-      rect:
-        serializedVersion: 2
-        x: 88
+        x: 11
         y: 1
-        width: 77
-        height: 91
+        width: 249
+        height: 308
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,20 +153,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0b8ee0fd246763930800000000000000
-      internalID: 4122612538486483120
+      spriteID: 01e579fdd75239bd0800000000000000
+      internalID: -2624712935274488304
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Rank6_2
+      name: Rank3 1_1
       rect:
         serializedVersion: 2
-        x: 163
-        y: 4
-        width: 158
-        height: 87
+        x: 191
+        y: 35
+        width: 129
+        height: 109
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,20 +175,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f3ae9a80b6af4a400800000000000000
-      internalID: 334667609946057279
+      spriteID: 5515123e2d51688c0800000000000000
+      internalID: -3997483623746809515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Rank6_3
+      name: Rank3 1_2
       rect:
         serializedVersion: 2
-        x: 319
-        y: 1
-        width: 76
-        height: 91
+        x: 323
+        y: 2
+        width: 313
+        height: 314
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,20 +197,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 593d4f6c55ae04110800000000000000
-      internalID: 1243251151285310357
+      spriteID: 700ea70a6894fc930800000000000000
+      internalID: 4165629022907850759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Rank6_4
+      name: Rank3 1_3
       rect:
         serializedVersion: 2
-        x: 411
-        y: 1
-        width: 155
-        height: 97
+        x: 641
+        y: 0
+        width: 307
+        height: 316
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,8 +219,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00c6c53c93c841eb0800000000000000
-      internalID: -4750017527250392064
+      spriteID: 545628d5042c56740800000000000000
+      internalID: 5144731731043181893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rank3 1_4
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 0
+        width: 13
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c6f03c2ca3331e90800000000000000
+      internalID: -7056239376590637376
       vertices: []
       indices: 
       edges: []
@@ -235,11 +261,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Rank6_0: 8825678937862803106
-      Rank6_1: 4122612538486483120
-      Rank6_2: 334667609946057279
-      Rank6_3: 1243251151285310357
-      Rank6_4: -4750017527250392064
+      Rank3 1_0: -2624712935274488304
+      Rank3 1_1: -3997483623746809515
+      Rank3 1_2: 4165629022907850759
+      Rank3 1_3: 5144731731043181893
+      Rank3 1_4: -7056239376590637376
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
