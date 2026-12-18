@@ -33,6 +33,11 @@ public class ModuleButton : MonoBehaviour, IPointerClickHandler
     [Header("押す順番の数字(任意 子のTextMeshProを自動で探す)")]
     [SerializeField] private TMP_Text orderLabel;
 
+    [Header("ボタンの見た目")]
+    [SerializeField] private Image buttonVisual;
+    [SerializeField] private Sprite redSprite;
+    [SerializeField] private Sprite greenSprite;
+
     private ButtonModule ownerModule;
 
     public ButtonColorState State { get; private set; }
@@ -73,6 +78,7 @@ public class ModuleButton : MonoBehaviour, IPointerClickHandler
         if (targetGraphic != null) targetGraphic.color = c;
         if (targetSprite != null) targetSprite.color = c;
 
+        ApplyStateSprite();
         RefreshOrderLabel();
     }
 
@@ -96,6 +102,18 @@ public class ModuleButton : MonoBehaviour, IPointerClickHandler
     {
         if (orderLabel == null) return;
         orderLabel.gameObject.SetActive(Order > 0 && State == ButtonColorState.Red);
+    }
+
+    /// <summary>
+    /// 現在のボタンの状態に合わせて、表示するSpriteを切り替える。
+    /// </summary>
+    private void ApplyStateSprite()
+    {
+        Sprite stateSprite = IsGreen ? greenSprite : redSprite;
+        if (buttonVisual == null || stateSprite == null) return;
+
+        buttonVisual.sprite = stateSprite;
+        buttonVisual.color = Color.white;
     }
 
     public void OnPointerClick(PointerEventData eventData)

@@ -42,12 +42,21 @@ public class ModuleWire : MonoBehaviour, IPointerClickHandler
         groupIndex = group;
     }
 
-    ///<summary>繋ぎ直して、指定の色にする</summary>
-    public void ResetWire(int colorIndex, Color color)
+    /// <summary>
+    /// 配線を未切断に戻し、抽選された色と画像を反映する。
+    /// </summary>
+    public void ResetWire(int colorIndex, Color color, Sprite wireSprite = null)
     {
         IsCut = false;
         ColorIndex = colorIndex;
         baseColor = color;
+
+        if (targetGraphic is Image wireImage && wireSprite != null)
+        {
+            wireImage.sprite = wireSprite;
+            baseColor = Color.white;
+        }
+
         ApplyVisual();
     }
 

@@ -36,6 +36,10 @@ public class ModuleScrew : MonoBehaviour,
     [Tooltip("ネジの中心からこの距離以内では回転を止める。単位は画面ピクセル")]
     [SerializeField, Min(1f)] private float centerDeadZone = 12f;
 
+    [Header("ネジの画像")]
+    [SerializeField] private Sprite plusScrewSprite;
+    [SerializeField] private Sprite minusScrewSprite;
+
     private ScrewModule owner;
     private int? activePointerId;
     private Vector2 previousDirection;
@@ -122,10 +126,22 @@ public class ModuleScrew : MonoBehaviour,
             orderLabel.gameObject.SetActive(false);
     }
 
+    /// <summary>
+    /// ネジの種類に合わせて、対応する画像を表示する
+    /// </summary>
     private void ApplyVisual()
     {
-        if (targetGraphic != null && owner != null)
+        if (targetGraphic is Image screwImage && plusScrewSprite != null && minusScrewSprite != null)
+        {
+            screwImage.sprite = Type == ScrewType.Plus
+                ? plusScrewSprite
+                : minusScrewSprite;
+            screwImage.color = Color.white;
+        }
+        else if (targetGraphic != null && owner != null)
+        {
             targetGraphic.color = owner.GetColor(Type);
+        }
     }
 
     public void OnPointerDown(PointerEventData eventData)

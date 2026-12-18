@@ -22,6 +22,13 @@ public class MainGameDebugger : MonoBehaviour
             return;
         }
 
+        string currentStageId = mainGame.CurrentStage?.stageId;
+        if (currentStageId == "1-1" || currentStageId == "1-2" ||
+            currentStageId == "1-3" || currentStageId == "1-4")
+        {
+            return;
+        }
+
         float scale = Screen.height / 540f;
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
