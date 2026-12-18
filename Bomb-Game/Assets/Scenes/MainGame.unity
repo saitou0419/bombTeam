@@ -17684,8 +17684,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1427499364}
-        m_TargetAssemblyTypeName: TwoSidedWireModule, Assembly-CSharp
+      - m_Target: {fileID: 896065285}
+        m_TargetAssemblyTypeName: StageTwoReviewModule, Assembly-CSharp
         m_MethodName: ToggleSide
         m_Mode: 1
         m_Arguments:
