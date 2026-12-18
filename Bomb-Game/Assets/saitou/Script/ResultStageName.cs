@@ -71,7 +71,13 @@ public class ResultStageName : MonoBehaviour
 
         // 残り時間を表示
         // 残り時間を表示（秒を付ける）
-        timeText.text = Mathf.CeilToInt(remainingTime) + "";
+        //timeText.text = Mathf.CeilToInt(remainingTime) + "";
+        int totalSeconds = Mathf.CeilToInt(remainingTime);
+
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+
+        timeText.text = minutes + "分" + seconds + "秒";
 
         Debug.Log("ステージ：" + stageId);
         Debug.Log("残り時間：" + remainingTime);
@@ -107,48 +113,62 @@ public class ResultStageName : MonoBehaviour
         ChangeTeacherImage(data.face);
         ChangeCommentImage(data.comment);
     }
+    
     // ランク画像を変更
     private void ChangeRankImage(string evaluation)
     {
         int index = -1;
 
-        switch (evaluation)
+        switch (evaluation.Trim())
         {
+            case "Dynamite Rank":
             case "ダイナマイト級":
                 index = 0;
                 break;
 
+            case "Time Bomb Rank":
             case "時限爆弾級":
                 index = 1;
                 break;
 
+            case "Firecracker Rank":
             case "爆竹級":
                 index = 2;
                 break;
 
+            case "Disqualified":
             case "失格":
                 index = 3;
                 break;
 
+            case "Pass":
             case "合格":
                 index = 4;
                 break;
 
+            case "Fail":
             case "不合格":
                 index = 5;
                 break;
         }
 
-        if (index >= 0 && index < rankSprites.Length)
+        if (rank == null)
         {
-            rank.sprite = rankSprites[index];
+            Debug.LogError("ランクを表示するImageが設定されていません！");
+            return;
         }
-        else
+
+        if (rankSprites == null || index < 0 || index >= rankSprites.Length)
         {
             Debug.LogWarning("対応するランク画像がありません：" + evaluation);
+            return;
         }
-    }
 
+        rank.sprite = rankSprites[index];
+        rank.enabled = true;
+
+        Debug.Log("ランク画像を変更しました：" + evaluation);
+    }
     // 先生の表情画像を変更
     private void ChangeTeacherImage(string face)
     {
